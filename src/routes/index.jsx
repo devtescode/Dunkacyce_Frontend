@@ -17,6 +17,7 @@ import {
   Soup,
   Sparkles,
   Truck,
+  Users2,
   UtensilsCrossed,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -37,7 +38,7 @@ const foodsQueryKey =
   typeof queryKeys.foods.all === "function" ? queryKeys.foods.all() : queryKeys.foods.all;
 
 const CATEGORIES = [
-  { id: "All", label: "All", icon: Sparkles },
+  { id: "All", label: "All", icon: Users2 },
   { id: "Foods", label: "Foods", icon: UtensilsCrossed },
   { id: "Protein", label: "Protein", icon: Drumstick },
   { id: "Swallow", label: "Swallow", icon: Soup },
@@ -263,11 +264,11 @@ function LandingPage() {
                 Fresh meals students love
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Browse delicious campus favourites, pick your quantity, and add them to your cart in seconds.
+                
               </p>
             </div>
           </div>
-
+Browse delicious campus favourites, pick your quantity, and add them to your cart in seconds.
           <div className="mt-8 flex flex-wrap gap-3">
             {CATEGORIES.map(({ id, label, icon: Icon }) => {
               const active = category === id;
