@@ -1,4 +1,13 @@
 /** Centralized query-key factory. All query and invalidation calls use this. */
+const stableParams = (params) => {
+  if (!params || typeof params !== "object") return "";
+  return Object.keys(params)
+    .filter((key) => params[key] !== undefined && params[key] !== null && params[key] !== "")
+    .sort()
+    .map((key) => `${key}:${params[key]}`)
+    .join("|");
+};
+
 export const queryKeys = {
   auth: {
     all: () => ["auth"],
@@ -18,12 +27,13 @@ export const queryKeys = {
   orders: {
     all: () => ["orders"],
     user: (userId) => ["orders", "user", userId],
-    receipts: (userId) => ["orders", "receipts", userId],
+    receipts: (userId, params) => ["orders", "receipts", userId, stableParams(params)],
   },
   admin: {
     all: () => ["admin"],
     dashboardStats: () => ["admin", "dashboard-stats"],
     orders: () => ["admin", "orders"],
+    payments: (params) => ["admin", "payments", stableParams(params)],
     carts: () => ["admin", "carts"],
     users: () => ["admin", "users"],
     admins: () => ["admin", "admins"],

@@ -15,7 +15,6 @@ import {
   ShieldCheck,
   ShoppingCart,
   Soup,
-  Sparkles,
   Truck,
   Users2,
   UtensilsCrossed,
@@ -238,7 +237,7 @@ function LandingPage() {
           <div className="min-w-0 max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-card px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-primary shadow-sm shadow-primary/10">
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-warning/20 text-primary">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <UtensilsCrossed className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
               Campus Food, Made Easy
             </div>
@@ -332,7 +331,7 @@ function LandingPage() {
                 <img
                   src={HERO_IMAGE}
                   alt="Jollof rice, grilled chicken and fried plantain"
-                  className="h-[280px] w-full object-cover object-[center_55%] sm:h-[440px] lg:h-[520px]"
+                  className="h-[320px] w-full object-cover object-[center_55%] sm:h-[440px] lg:h-[520px]"
                   decoding="async"
                   fetchPriority="high"
                   referrerPolicy="no-referrer"
@@ -375,7 +374,7 @@ function LandingPage() {
                       <span
                         className={cn(
                           "relative inline-flex h-2.5 w-2.5 rounded-full",
-                          rushHour ? "bg-warning" : "bg-success",
+                          rushHour ? "bg-warning ring-2 ring-warning-foreground/60" : "bg-success",
                         )}
                       />
                     </span>

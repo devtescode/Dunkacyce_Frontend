@@ -11,7 +11,7 @@ import {
   Search,
   ShoppingCart,
   Soup,
-  Sparkles,
+  Users2Icon,
   UtensilsCrossed,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -32,7 +32,7 @@ const foodsQueryKey =
   typeof queryKeys.foods.all === "function" ? queryKeys.foods.all() : queryKeys.foods.all;
 
 const CATEGORIES = [
-  { id: "All", label: "All", icon: Sparkles },
+  { id: "All", label: "All", icon: Users2Icon },
   { id: "Foods", label: "Foods", icon: UtensilsCrossed },
   { id: "Protein", label: "Protein", icon: Drumstick },
   { id: "Swallow", label: "Swallow", icon: Soup },
@@ -438,8 +438,8 @@ function FoodCard({ food }) {
           }}
         />
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-          <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-primary shadow-sm">{food.category}</span>
-          {food.isSwallow && <span className="rounded-full bg-accent px-3 py-1 text-[11px] font-bold text-accent-foreground shadow-sm">Swallow</span>}
+          {/* <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-primary shadow-sm">{food.category}</span> */}
+          {/* {food.isSwallow && <span className="rounded-full bg-accent px-3 py-1 text-[11px] font-bold text-accent-foreground shadow-sm">Swallow</span>} */}
         </div>
         <div className="absolute right-3 top-3">
           <span className={cn("rounded-full px-3 py-1 text-[11px] font-bold shadow-sm", unavailable ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700")}>

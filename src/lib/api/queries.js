@@ -9,6 +9,18 @@ const foodsKey =
     ? queryKeys.foods.all()
     : queryKeys.foods.all;
 
+function withQuery(path, params = {}) {
+  const search = new URLSearchParams();
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value === undefined || value === null) return;
+    const stringValue = String(value).trim();
+    if (!stringValue || stringValue === "all") return;
+    search.set(key, stringValue);
+  });
+  const query = search.toString();
+  return query ? `${path}?${query}` : path;
+}
+
 /* ---------------------------------- food --------------------------------- */
 
 export async function fetchFoods() {
@@ -76,17 +88,38 @@ export function useUserOrdersQuery(userId, options = {}) {
   });
 }
 
-export async function fetchPaymentHistory(userId) {
-  const data = await api.get(`/orders/user/${encodeURIComponent(userId)}/receipts`);
-  return data?.orders ?? [];
+export async function fetchPaymentHistory(userId, params = {}) {
+  const data = await api.get(
+    withQuery(`/orders/user/${encodeURIComponent(userId)}/receipts`, params),
+    { auth: "user" },
+  );
+  return data;
 }
 
-/** `data` is a receipt Order[]. */
-export function usePaymentHistoryQuery(userId, options = {}) {
+/** Returns `{ orders, pagination, summary }` for the authenticated user. */
+export function usePaymentHistoryQuery(userId, params = {}, options = {}) {
   return useQuery({
-    queryKey: queryKeys.orders.receipts(userId),
-    queryFn: () => fetchPaymentHistory(userId),
+    queryKey: queryKeys.orders.receipts(userId, params),
+    queryFn: () => fetchPaymentHistory(userId, params),
     enabled: Boolean(userId),
+    staleTime: 10_000,
+    ...options,
+  });
+}
+
+export async function fetchAdminPayments(params = {}) {
+  const data = await api.get(withQuery("/admin/payments", params), {
+    auth: "admin",
+  });
+  return data;
+}
+
+/** Admin-wide payment records. Backend enforces `verifyAdmin`. */
+export function useAdminPaymentsQuery(params = {}, options = {}) {
+  return useQuery({
+    queryKey: queryKeys.admin.payments(params),
+    queryFn: () => fetchAdminPayments(params),
+    staleTime: 10_000,
     ...options,
   });
 }

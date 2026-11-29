@@ -258,7 +258,7 @@ export function StudentProfileCard({
         <div className="mt-4 flex flex-wrap gap-2 border-t border-border/70 pt-4">
           <StatChip icon={Package} label="Orders" value={formatCount(safeProfile.orderCount)} />
           <StatChip icon={Wallet} label="Total paid" value={formatAmount(safeProfile.totalPaid)} />
-          <StatChip icon={Wallet} label="Balance" value={formatAmount(safeProfile.balance)} />
+          {/* <StatChip icon={Wallet} label="Balance" value={formatAmount(safeProfile.balance)} /> */}
         </div>
       ) : null}
     </section>

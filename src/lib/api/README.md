@@ -94,7 +94,8 @@ Invalidation uses the shared helper configs `useCartMutationConfig`, `useOrderMu
 | `queryKeys.cart.current()` | `["cart","current"]` |
 | `queryKeys.orders.all()` | `["orders"]` |
 | `queryKeys.orders.user(userId)` | `["orders","user",userId]` |
-| `queryKeys.orders.receipts(userId)` | `["orders","receipts",userId]` |
+| `queryKeys.orders.receipts(userId, params)` | `["orders","receipts",userId,stableParams]` |
+| `queryKeys.admin.payments(params)` | `["admin","payments",stableParams]` |
 | `queryKeys.admin.all()` | `["admin"]` |
 | `queryKeys.admin.dashboardStats()` | `["admin","dashboard-stats"]` |
 | `queryKeys.admin.orders()` | `["admin","orders"]` |
@@ -123,7 +124,7 @@ Invalidation uses the shared helper configs `useCartMutationConfig`, `useOrderMu
 | `src/routes/cart.jsx` | `GET /cart/getusercart`, `PUT /cart/updatecartqty`, `DELETE /cart/removefromcart/:id` | `useCurrentUserCartQuery`, `useUpdateCartQtyMutation`, `useRemoveFromCartMutation` |
 | `src/routes/checkout.jsx` | `GET /cart/getusercart`, `POST /orders/create`, `POST /cart/initialize-payment` | `useCurrentUserCartQuery`, `useCreateOrderMutation`, `useInitializePaymentMutation` |
 | `src/routes/orders.jsx` | `GET /orders/user/:id` | `useUserOrdersQuery(user.id)` |
-| `src/routes/payments.jsx` | `GET /orders/user/:id/receipts` | `usePaymentHistoryQuery(user.id)` |
+| `src/routes/payments.jsx` | `GET /orders/user/:id/receipts`, `GET /admin/payments` | `usePaymentHistoryQuery(user.id, params)`, `useAdminPaymentsQuery(params)` |
 | `src/routes/admin-dashboard.jsx` | `GET /admin/dashboard-stats`, `GET` + `PATCH /settings/rush-hour` | `useAdminDashboardStatsQuery`, `useRushHourQuery`, `useToggleRushHourMutation` |
 | `src/routes/admin-dashboard-food-management.jsx` | `GET /food`, `POST /food`, `PUT /food/:id`, `DELETE /food/:id` | `useFoodsQuery`, `useCreateFoodMutation`, `useUpdateFoodMutation`, `useDeleteFoodMutation` |
 | `src/routes/admin-dashboard-order-management.jsx` | `GET /admin/getorders`, `PUT /orders/:id/status` | `useAdminOrdersQuery`, `useUpdateOrderStatusMutation` |
