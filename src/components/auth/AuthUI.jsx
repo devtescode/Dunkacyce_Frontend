@@ -183,7 +183,7 @@ function BrandPanel({ mode }) {
         <span>DUNNKAYCE</span>
         <span className="h-1 w-1 rounded-full bg-gold" aria-hidden="true" />
         <span>Swift Campus Feast</span>
-        <Sparkles className="ml-auto h-3.5 w-3.5 text-gold" aria-hidden="true" />
+        {/* <Sparkles className="ml-auto h-3.5 w-3.5 text-gold" aria-hidden="true" /> */}
       </div>
     </aside>
   );
@@ -225,7 +225,7 @@ export function AuthLayout({ mode, title, description, children, footer, classNa
           </div>
 
           <div className="relative flex flex-1 items-center justify-center py-6 sm:py-8 lg:py-0">
-            <div className="w-full max-w-[440px] rounded-3xl border border-border/80 bg-card p-6 shadow-[0_28px_70px_-40px_color-mix(in_srgb,var(--color-forest-deep)_55%,transparent)] sm:p-8">
+            <div className="w-full max-w-[480px] rounded-2xl border border-border/80 bg-card p-6 sm:p-8">
               <header className="mb-6">
                 <h1
                   className="font-display text-3xl font-black uppercase leading-[1.05] tracking-[0.01em] text-foreground sm:text-4xl"
@@ -296,7 +296,7 @@ export function AuthField({ id, label, icon: Icon, error, hint, trailing, childr
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="text-xs leading-relaxed text-muted-foreground">
+        <p id={`${id}-hint`} className="text-xs leading-relaxed text-muted-foreground text-end">
           {hint}
         </p>
       ) : null}

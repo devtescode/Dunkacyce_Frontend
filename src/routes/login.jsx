@@ -76,6 +76,7 @@ function LoginPage() {
     }
   };
 
+
   return (
     <AuthLayout
       mode="login"
@@ -83,13 +84,17 @@ function LoginPage() {
       description="Sign in to reorder your favourite campus meals, track your cart, and get fresh food delivered fast."
       footer={
         <div>
-          <p>New to DUNNKAYCE? Let’s get you set up.</p>
+          {/* <p >New to DUNNKAYCE? Let’s get you set up.</p> */}
+          <span>New to DUNNKAYCE?</span>
           <Link
             to="/signup"
-            className="mt-3 flex w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl border border-primary/25 bg-secondary px-4 py-3 text-center text-[13px] font-bold text-primary transition-colors hover:border-primary/50 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 motion-reduce:transition-none sm:text-sm"
+            className="group inline-flex items-center gap-1.5 font-semibold text-primary transition-all duration-200 hover:gap-2.5 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 rounded-md motion-reduce:transition-none"
           >
-            Create an account
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+             <span className="ml-1">Create an account</span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       }
@@ -103,7 +108,7 @@ function LoginPage() {
             label="Email"
             icon={Mail}
             error={errors.email}
-            hint="Use the email address linked to your account."
+            hint=""
           >
             <AuthInput
               id="login-email"
@@ -127,7 +132,7 @@ function LoginPage() {
             autoComplete="current-password"
             required
             placeholder="Enter your password"
-            hint="Forgot your password? Contact campus support."
+            hint="Forgot your password?"
             error={errors.password}
             disabled={loginMutation.isPending}
             value={form.password}

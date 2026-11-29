@@ -91,14 +91,17 @@ function SignupPage() {
     <AuthLayout
       mode="signup"
       title="Create your account"
-      description="Join DUNNKAYCE for campus meal delivery — fresh food, easy ordering, right where you are."
+      description="Join DUNNKAYCE for campus meal delivery fresh food, easy ordering, right where you are."
       footer={
         <Link
           to="/login"
-          className="flex w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl border border-primary/25 bg-secondary px-4 py-3 text-center text-[13px] font-bold text-primary transition-colors hover:border-primary/50 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/30 motion-reduce:transition-none sm:text-sm"
+          className="group inline-flex items-center gap-1.5 rounded-md font-semibold text-primary transition-all duration-200 hover:gap-2.5 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 motion-reduce:transition-none"
         >
-          Already have an account? Sign in
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <span>Already have an account? Sign in</span>
+          <ArrowRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
         </Link>
       }
     >
@@ -198,7 +201,7 @@ function SignupPage() {
             required
             minLength={6}
             placeholder="At least 6 characters"
-            hint="Minimum 6 characters."
+            hint=""
             error={errors.password}
             disabled={signupMutation.isPending}
             value={form.password}
